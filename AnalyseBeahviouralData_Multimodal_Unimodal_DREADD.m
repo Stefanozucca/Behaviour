@@ -15,7 +15,7 @@ DatasetName='Dataset_Unimodal_Individual_DREADD.xlsx';
 DATATABLE = readtable(fullfile(DatasetPath,DatasetName));
 
 SavePath='C:\Users\stefa\Desktop\Stez - Work\Torino2021_Postdoc\Projects\MSCA_2023\Behaviour\Analysed';
-SaveFileName='DREADD_Multi_vs_Uni_20251027.mat';
+SaveFileName='DREADD_Multi_vs_Uni_Individual_20251027.mat';
 
 %Remove animals not to be included
 DATATABLE(DATATABLE.TOINCLUDE==0,:)=[];
@@ -24,10 +24,10 @@ DATATABLE(DATATABLE.TOINCLUDE==0,:)=[];
 Interval=30; %Define time in seconds
 MaxTime=600; %Define the maximum time
 TimeIntervals=0:Interval:MaxTime;
-FilterCycle=0; %Set at 1 if you want to filter dataset based on female estrous cycle
+FilterCycle=1; %Set at 1 if you want to filter dataset based on female estrous cycle
 FilterCondition=0; %Set at 1 if you want to filter based on treatment condition (i.e. with dreadd vs mcherry)
 Condition='MCHERRY'; %Set DREADD or MCHERRY to filter mice based on condition
-ToKeep='ESTRO';
+ToKeep='DIESTRO';
 SelectNose=1; %Set at 1 if you want to use the nose point as centroid to evaluate time spent
 
 Include_Syllables=0; %Set at 1 if you want to analyse the songs of males and align with the behaviour. This is for experiments with individual as stimuli
@@ -537,7 +537,7 @@ title('Small Zone')
 
 %% Split and plot data based on animal cycle
 %We do this only for one time interval
-TimeSlot=600;
+TimeSlot=300;
 TimeInterval_idx=max(find(TimeIntervals<TimeSlot));
 
 All_Animals_Multi_Zone_Dreadd=AllMultimodal_Zone_cumulative(DREADD_idx,TimeInterval_idx);
@@ -572,26 +572,48 @@ figure
 boxplot_scatter_2(All_Animals_Uni_Zone_mCherry,All_Animals_Multi_Zone_mCherry,All_Animals_Uni_Zone_Dreadd,All_Animals_Multi_Zone_Dreadd)
 
 
-% 
-% 
-% 
-% for thistime=1:length(TimeIntervals)
-%     Var=[AllUnimodal_Zone_cumulative_MCHERRY(:,thistime);AllMultimodal_Zone_cumulative_MCHERRY(:,thistime);AllUnimodal_Zone_cumulative_DREADD(:,thistime);AllMultimodal_Zone_cumulative_DREADD(:,thistime)];
-%     groups=[ones(length(MCHERRY_idx),1);2*ones(length(MCHERRY_idx),1);3*ones(length(DREADD_idx),1);4*ones(length(DREADD_idx),1) ];
-%     [p(thistime),tbl,stats] = kruskalwallis(Var,groups);
-%     
-%     c{thistime}=multcompare(stats);
+pVal_Zone_DREADD=signrank(All_Animals_Uni_Zone_Dreadd,All_Animals_Multi_Dreadd);
+pVal_Zone_MCherry=signrank(All_Animals_Uni_Zone_mCherry,All_Animals_Multi_mCherry);
 
-% end
-% 
-% for thistime=1:length(TimeIntervals)
-%     Var=[AllUnimodal_cumulative_MCHERRY(:,thistime);AllMultimodal_cumulative_MCHERRY(:,thistime);AllUnimodal_cumulative_DREADD(:,thistime);AllMultimodal_cumulative_DREADD(:,thistime)];
-%     groups=[ones(length(MCHERRY_idx),1);2*ones(length(MCHERRY_idx),1);3*ones(length(DREADD_idx),1);4*ones(length(DREADD_idx),1) ];
-%     [p(thistime),tbl,stats] = kruskalwallis(Var,groups);
-%     
-%     c{thistime}=multcompare(stats);
-% 
-% end
+return
+%% Plot preference index
+%We do this only for one time interval
+TimeSlot=600;
+TimeInterval_idx=max(find(TimeIntervals<TimeSlot));
+
+All_Animals_PrefIdx_Zone_Dreadd_cumulative=PrefIndex_Zone_Cumulative(DREADD_idx,TimeInterval_idx);
+All_Animals_PrefIdx_Zone_mCherry_cumulative=PrefIndex_Zone_Cumulative(MCHERRY_idx,TimeInterval_idx);
+
+All_Animals_PrefIdx_Zone_Dreadd=PrefIndex_Zone(DREADD_idx,TimeInterval_idx);
+All_Animals_PrefIdx_Zone_mCherry=PrefIndex_Zone(MCHERRY_idx,TimeInterval_idx);
+
+
+figure
+boxplot_scatter_2(All_Animals_PrefIdx_Zone_mCherry,All_Animals_PrefIdx_Zone_Dreadd)
+
+figure
+boxplot_scatter_2(All_Animals_PrefIdx_Zone_mCherry_cumulative,All_Animals_PrefIdx_Zone_Dreadd_cumulative)
+
+
+%% 
+
+for thistime=1:length(TimeIntervals)
+    Var=[AllUnimodal_Zone_cumulative_MCHERRY(:,thistime);AllMultimodal_Zone_cumulative_MCHERRY(:,thistime);AllUnimodal_Zone_cumulative_DREADD(:,thistime);AllMultimodal_Zone_cumulative_DREADD(:,thistime)];
+    groups=[ones(length(MCHERRY_idx),1);2*ones(length(MCHERRY_idx),1);3*ones(length(DREADD_idx),1);4*ones(length(DREADD_idx),1) ];
+    [p(thistime),tbl,stats] = kruskalwallis(Var,groups);
+    
+    c{thistime}=multcompare(stats);
+
+end
+
+for thistime=1:length(TimeIntervals)
+    Var=[AllUnimodal_cumulative_MCHERRY(:,thistime);AllMultimodal_cumulative_MCHERRY(:,thistime);AllUnimodal_cumulative_DREADD(:,thistime);AllMultimodal_cumulative_DREADD(:,thistime)];
+    groups=[ones(length(MCHERRY_idx),1);2*ones(length(MCHERRY_idx),1);3*ones(length(DREADD_idx),1);4*ones(length(DREADD_idx),1) ];
+    [p(thistime),tbl,stats] = kruskalwallis(Var,groups);
+    
+    c{thistime}=multcompare(stats);
+
+end
 
 %% Assess the running behaviour o the animal in test e habituation condition
 

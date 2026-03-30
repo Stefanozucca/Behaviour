@@ -119,6 +119,7 @@ end
 %Define load path
 LoadPath='C:\Users\stefa\Desktop\Stez - Work\Torino2021_Postdoc\Projects\MSCA_2023\Behaviour\DREADD';
 FileName='EPM_Analyzed_20250728.mat';
+AcquisitionFreq=40;
 
 load(fullfile(LoadPath,FileName));
 
@@ -139,14 +140,16 @@ TimeSpent_5m(:,6)=TimeSpent_5m(:,3)+TimeSpent_5m(:,4); %Total Closed Arms
 dreadd=find(strcmp(Datatable.GROUP,'DREADD')==1);
 mcherry=find(strcmp(Datatable.GROUP,'MCHERRY')==1);
 
-figure
-subplot(1,2,1)
+figure('Position',[100 100 700 300])
+subplot(1,2,2)
 boxplot_scatter_2(TimeSpent_10m(mcherry,5),TimeSpent_10m(mcherry,6),TimeSpent_10m(dreadd,5),TimeSpent_10m(dreadd,6))
 ylabel('Time Spent (s)')
+ylim([0 500])
 
-subplot(1,2,2)
+subplot(1,2,1)
 boxplot_scatter_2(TimeSpent_5m(mcherry,5),TimeSpent_5m(mcherry,6),TimeSpent_5m(dreadd,5),TimeSpent_5m(dreadd,6))
 ylabel('Time Spent (s)')
+ylim([0 300])
 
 % Perform statistical comparison
 %Concatenate data and define group
@@ -160,6 +163,21 @@ To_Comp_10m=[mcherry_o;mcherry_c;dreadd_o;dreadd_c];
 Group=[x1;x2;x3;x4];
 
 [p,tbl,stats] = kruskalwallis(To_Comp_10m,Group);
+
+[c,m,h] = multcompare(stats);
+
+% Perform statistical comparison
+%Concatenate data and define group
+
+mcherry_o=TimeSpent_5m(mcherry,5); x1=ones(length(mcherry),1);
+mcherry_c=TimeSpent_5m(mcherry,6); x2=2*ones(length(mcherry),1);
+dreadd_o=TimeSpent_5m(dreadd,5); x3=3*ones(length(dreadd),1);
+dreadd_c=TimeSpent_5m(dreadd,6); x4=4*ones(length(dreadd),1);
+
+To_Comp_5m=[mcherry_o;mcherry_c;dreadd_o;dreadd_c];
+Group=[x1;x2;x3;x4];
+
+[p,tbl,stats] = kruskalwallis(To_Comp_5m,Group);
 
 [c,m,h] = multcompare(stats);
 

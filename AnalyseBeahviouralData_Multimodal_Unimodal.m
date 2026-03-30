@@ -15,7 +15,7 @@ DatasetName='Dataset_Unimodal_Multimodal_NeutralOdor.xlsx';
 DATATABLE = readtable(fullfile(DatasetPath,DatasetName));
 
 SavePath='C:\Users\stefa\Desktop\Stez - Work\Torino2021_Postdoc\Projects\MSCA_2023\Behaviour\Analysed';
-SaveFileName='Multi_vs_Uni_NeutralOdor_20251025.mat';
+SaveFileName='Multi_vs_Uni_Individual_20251113.mat';
 
 %Remove animals not to be included
 DATATABLE(DATATABLE.TOINCLUDE==0,:)=[];
@@ -481,8 +481,10 @@ end
 plotMultimodal_Unimodal(All_Animals_Uni, All_Animals_Multi);
 
 plotMultimodal_Unimodal(Estro_Uni, Estro_Multi);
+ylim([0 200])
 
 plotMultimodal_Unimodal(Diestro_Uni,Diestro_Multi);
+ylim([0 200])
 
 %Plot for Preference Index Receptive vs NonReceptive
 figure("Position",[100 100 200 250])
@@ -630,6 +632,38 @@ DataOutput.AllMultimodal_Zone_cumulative=AllMultimodal_Zone_cumulative;
 DataOutput.AllMultimodal_cumulative=AllUnimodal_Zone_cumulative;
 
 save(fullfile(SavePath,SaveFileName),'DataOutput');
+
+
+%% Check Frequency
+
+[pValFreq_DREADD,AllFreqUni_Zone_cum_D,AllFreqMul_Zone_cum_D,All_TimeSpent_Mean_D,All_TimeSpent_D]=EvaluateFrequency(DATATABLE,TimeIntervals);
+
+%% Plot Frequency Data
+
+%Plot cumulative distribution
+figure("Position",[100 100 200 250])
+boundedline(TimeIntervals(1:end-1),mean(AllFreqUni_Zone_cum_D,1),nansem(AllFreqUni_Zone_cum_D,1),'k')
+hold on
+boundedline(TimeIntervals(1:end-1),mean(AllFreqMul_Zone_cum_D,1),nansem(AllFreqMul_Zone_cum_D,1),'m')
+% xlim([0 540])
+ylim([0 30])
+xlabel('Total Time'); ylabel('# of visits')
+set(gca,'FontName','Arial','FontSize',8,'LineWidth',1,'TickDir','out','Box','off')
+
+TimeBin=1:1:100;
+
+
+figure
+% subplot(2,1,1)
+% histogram(cat(2,All_TimeSpent_D{:,1}),TimeBin,'FaceColor','k');
+% hold on
+% histogram(cat(2,All_TimeSpent_D{:,2}),TimeBin,'FaceColor','m');
+% title('DREADD')
+% 
+% subplot(212)
+boxplot_scatter_2(All_TimeSpent_Mean_D(:,1),All_TimeSpent_Mean_D(:,2))
+
+plotMultimodal_Unimodal(All_TimeSpent_Mean_D(:,1), All_TimeSpent_Mean_D(:,2));
 
 return
 

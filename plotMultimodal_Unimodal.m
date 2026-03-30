@@ -5,10 +5,10 @@ N = size(Multimodal,1); % Number of subjects
 % Unimodal = AllUnimodal_Zone_cumulative(:,5); % Random time spent in right arm
 
 % Compute mean and SEM
-mean_Multimodal = mean(Multimodal);
-mean_Unimodal = mean(Unimodal);
-sem_Multimodal = std(Multimodal) / sqrt(N);
-sem_Unimodal = std(Unimodal) / sqrt(N);
+mean_Multimodal = mean(Multimodal,'omitnan');
+mean_Unimodal = mean(Unimodal,'omitnan');
+sem_Multimodal = std(Multimodal,'omitnan') / sqrt(N);
+sem_Unimodal = std(Unimodal,'omitnan') / sqrt(N);
 
 % Create the figure
 figure ("Position",[100 100 200 250]);
