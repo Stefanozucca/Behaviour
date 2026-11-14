@@ -27,7 +27,8 @@ for thisanimal=1:size(DATATABLE,1)
     %Evaluate mean duration for each event.
     TimeSpent=[];
     for thisenter=1:length(Enter_Uni_Zone)-1
-        ttx=min(find(Exit_Uni_Zone>=Enter_Uni_Zone(thisenter+1)));
+%         ttx=min(find(Exit_Uni_Zone>=Enter_Uni_Zone(thisenter+1)));
+        ttx=min(find(Exit_Uni_Zone>=Enter_Uni_Zone(thisenter)));
         if ~isempty(ttx)
             TimeSpent(thisenter)=Exit_Uni_Zone(ttx)-Enter_Uni_Zone(thisenter);
         else
@@ -39,7 +40,8 @@ for thisanimal=1:size(DATATABLE,1)
 
     TimeSpent=[];
     for thisenter=1:length(Enter_Mul_Zone)-1
-        ttx=min(find(Exit_Mul_Zone>=Enter_Mul_Zone(thisenter+1)));
+%         ttx=min(find(Exit_Mul_Zone>=Enter_Mul_Zone(thisenter+1)));
+        ttx=min(find(Exit_Mul_Zone>=Enter_Mul_Zone(thisenter)));
         if ~isempty(ttx)
             TimeSpent(thisenter)=Exit_Mul_Zone(ttx)-Enter_Mul_Zone(thisenter);
         else

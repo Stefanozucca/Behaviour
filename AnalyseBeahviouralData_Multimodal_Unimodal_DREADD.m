@@ -15,7 +15,7 @@ DatasetName='Dataset_Unimodal_Individual_DREADD.xlsx';
 DATATABLE = readtable(fullfile(DatasetPath,DatasetName));
 
 SavePath='C:\Users\stefa\Desktop\Stez - Work\Torino2021_Postdoc\Projects\MSCA_2023\Behaviour\Analysed';
-SaveFileName='DREADD_Multi_vs_Uni_Individual_20251027.mat';
+SaveFileName='DREADD_Multi_vs_Uni_Individual_20261104.mat';
 
 %Remove animals not to be included
 DATATABLE(DATATABLE.TOINCLUDE==0,:)=[];
@@ -24,10 +24,10 @@ DATATABLE(DATATABLE.TOINCLUDE==0,:)=[];
 Interval=30; %Define time in seconds
 MaxTime=600; %Define the maximum time
 TimeIntervals=0:Interval:MaxTime;
-FilterCycle=1; %Set at 1 if you want to filter dataset based on female estrous cycle
+FilterCycle=0; %Set at 1 if you want to filter dataset based on female estrous cycle
 FilterCondition=0; %Set at 1 if you want to filter based on treatment condition (i.e. with dreadd vs mcherry)
 Condition='MCHERRY'; %Set DREADD or MCHERRY to filter mice based on condition
-ToKeep='DIESTRO';
+ToKeep='ESTRO';
 SelectNose=1; %Set at 1 if you want to use the nose point as centroid to evaluate time spent
 
 Include_Syllables=0; %Set at 1 if you want to analyse the songs of males and align with the behaviour. This is for experiments with individual as stimuli
@@ -575,7 +575,10 @@ boxplot_scatter_2(All_Animals_Uni_Zone_mCherry,All_Animals_Multi_Zone_mCherry,Al
 pVal_Zone_DREADD=signrank(All_Animals_Uni_Zone_Dreadd,All_Animals_Multi_Dreadd);
 pVal_Zone_MCherry=signrank(All_Animals_Uni_Zone_mCherry,All_Animals_Multi_mCherry);
 
-return
+
+
+
+
 %% Plot preference index
 %We do this only for one time interval
 TimeSlot=600;
@@ -614,6 +617,8 @@ for thistime=1:length(TimeIntervals)
     c{thistime}=multcompare(stats);
 
 end
+
+
 
 %% Assess the running behaviour o the animal in test e habituation condition
 
@@ -733,13 +738,28 @@ hold on
 histogram(cat(2,All_TimeSpent_D{:,2}),TimeBin,'FaceColor','m');
 title('DREADD')
 
+% figure
+% subplot(211)
+% boxplot_scatter_2(All_TimeSpent_Mean_M(:,1),All_TimeSpent_Mean_M(:,2))
+% title('mCherry')
+% 
+% subplot(212)
+% boxplot_scatter_2(All_TimeSpent_Mean_D(:,1),All_TimeSpent_Mean_D(:,2))
+
 figure
 subplot(211)
-boxplot_scatter_2(All_TimeSpent_Mean_M(:,1),All_TimeSpent_Mean_M(:,2))
+boxplot_scatter_2(AllFreqUni_Zone_cum_M(:,5),AllFreqMul_Zone_cum_M(:,5))
 title('mCherry')
 
 subplot(212)
-boxplot_scatter_2(All_TimeSpent_Mean_D(:,1),All_TimeSpent_Mean_D(:,2))
+boxplot_scatter_2(AllFreqUni_Zone_cum_D(:,5),AllFreqMul_Zone_cum_D(:,5))
+
+figure('Position',[100 100 275 400])
+violinplot([AllFreqUni_Zone_cum_D(:,5), AllFreqMul_Zone_cum_D(:,5)]);
+ylim([0 25])
+
+
+
 return
 
 %% Now look at the frequency (entering the zone) between Unimodal vs Multimodal

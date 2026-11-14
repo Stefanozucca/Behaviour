@@ -6,8 +6,8 @@ clear all
 DatasetPath='C:\Users\stefa\Desktop\Stez - Work\Torino2021_Postdoc\Projects\MSCA_2023\Behaviour';
 % DatasetName='Dataset_Unimodal_Multimodal.xlsx';
 % DatasetName='Dataset_Unimodal_Individual.xlsx';
-DatasetName='Dataset_Unimodal_Multimodal_NeutralOdor.xlsx';
-% DatasetName='Dataset_Unimodal_Individual_DREADD.xlsx';
+% DatasetName='Dataset_Unimodal_Multimodal_NeutralOdor.xlsx';
+DatasetName='Dataset_Unimodal_Individual_DREADD.xlsx';
 % DatasetName='Dataset_Unimodal_Multimodal_CAVcre_DREADD.xlsx';
 % DatasetName='Dataset_Unimodal_Individual_CAVcre_DREADD.xlsx';
 % DatasetName='Dataset_SocialPreference_CAVcre_DREADD.xlsx';
@@ -15,7 +15,7 @@ DatasetName='Dataset_Unimodal_Multimodal_NeutralOdor.xlsx';
 DATATABLE = readtable(fullfile(DatasetPath,DatasetName));
 
 SavePath='C:\Users\stefa\Desktop\Stez - Work\Torino2021_Postdoc\Projects\MSCA_2023\Behaviour\Analysed';
-SaveFileName='Multi_vs_Uni_Individual_20251113.mat';
+SaveFileName='Multi_vs_Uni_IndividualMCherry_20260826_Cycle.mat';
 
 %Remove animals not to be included
 DATATABLE(DATATABLE.TOINCLUDE==0,:)=[];
@@ -507,6 +507,8 @@ xlim([0 540])
 xlabel('Total Time'); ylabel('Time Spent (s)')
 set(gca,'FontName','Arial','FontSize',8,'LineWidth',1,'TickDir','out','Box','off')
 
+
+
 %% Now, if exposed to individuals, evaluate the contribution of ultrasound vocalizations for preference
 
 %First set condition to run this part only if USVs are present
@@ -664,6 +666,12 @@ figure
 boxplot_scatter_2(All_TimeSpent_Mean_D(:,1),All_TimeSpent_Mean_D(:,2))
 
 plotMultimodal_Unimodal(All_TimeSpent_Mean_D(:,1), All_TimeSpent_Mean_D(:,2));
+
+figure('Position',[100 100 275 400])
+violinplot([AllFreqUni_Zone_cum_D(:,5), AllFreqMul_Zone_cum_D(:,5)]);
+ylim([0 25])
+
+
 
 return
 
