@@ -13,6 +13,7 @@ DatasetName='Dataset_Unimodal_Individual_DREADD.xlsx';
 % DatasetName='Dataset_SocialPreference_CAVcre_DREADD.xlsx';
 % DatasetName='Dataset_Unimodal_multimodal_DREADD.xlsx';
 DATATABLE = readtable(fullfile(DatasetPath,DatasetName));
+SaveData=0; %Set at 1 if you want to save data
 
 SavePath='C:\Users\stefa\Desktop\Stez - Work\Torino2021_Postdoc\Projects\MSCA_2023\Behaviour\Analysed';
 SaveFileName='DREADD_Multi_vs_Uni_Individual_20261104.mat';
@@ -399,25 +400,25 @@ PrefIndex_Zone_Cumulative(isnan(PrefIndex_Zone_Cumulative))=0;
 
 for thistime=1:length(TimeIntervals)-1
     %Big Area
-    pVal_PrefIndex_DREADD(thistime,1)=signrank(PrefIndex(DREADD_idx,thistime));
-    pVal_PrefIndex_MCherry(thistime,1)=signrank(PrefIndex(MCHERRY_idx,thistime));
+    pVal_PrefIndex_DREADD(thistime,1)=signrank(PrefIndex(DREADD_idx,thistime),0);
+    pVal_PrefIndex_MCherry(thistime,1)=signrank(PrefIndex(MCHERRY_idx,thistime),0);
 
     pVal_PrefIndex_MCherry_vs_DREADD(thistime,1)=ranksum(PrefIndex(DREADD_idx,thistime),PrefIndex(MCHERRY_idx,thistime));
 
     %Zone
-    pVal_PrefIndex_DREADD(thistime,2)=signrank(PrefIndex_Zone(DREADD_idx,thistime));
-    pVal_PrefIndex_MCherry(thistime,2)=signrank(PrefIndex_Zone(MCHERRY_idx,thistime));
+    pVal_PrefIndex_DREADD(thistime,2)=signrank(PrefIndex_Zone(DREADD_idx,thistime),0);
+    pVal_PrefIndex_MCherry(thistime,2)=signrank(PrefIndex_Zone(MCHERRY_idx,thistime),0);
     pVal_PrefIndex_MCherry_vs_DREADD(thistime,2)=ranksum(PrefIndex_Zone(DREADD_idx,thistime),PrefIndex_Zone(MCHERRY_idx,thistime));
 
     %Cumulative Big Area
-    pVal_PrefIndex_DREADD(thistime,3)=signrank(PrefIndex_Cumulative(DREADD_idx,thistime));
-    pVal_PrefIndex_MCherry(thistime,3)=signrank(PrefIndex_Cumulative(MCHERRY_idx,thistime));
+    pVal_PrefIndex_DREADD(thistime,3)=signrank(PrefIndex_Cumulative(DREADD_idx,thistime),0);
+    pVal_PrefIndex_MCherry(thistime,3)=signrank(PrefIndex_Cumulative(MCHERRY_idx,thistime),0);
     pVal_PrefIndex_MCherry_vs_DREADD(thistime,3)=ranksum(PrefIndex_Cumulative(DREADD_idx,thistime),PrefIndex_Cumulative(MCHERRY_idx,thistime));
 
 
     %Zone
-    pVal_PrefIndex_DREADD(thistime,4)=signrank(PrefIndex_Zone_Cumulative(DREADD_idx,thistime));
-    pVal_PrefIndex_MCherry(thistime,4)=signrank(PrefIndex_Zone_Cumulative(MCHERRY_idx,thistime));
+    pVal_PrefIndex_DREADD(thistime,4)=signrank(PrefIndex_Zone_Cumulative(DREADD_idx,thistime),0);
+    pVal_PrefIndex_MCherry(thistime,4)=signrank(PrefIndex_Zone_Cumulative(MCHERRY_idx,thistime),0);
     pVal_PrefIndex_MCherry_vs_DREADD(thistime,4)=ranksum(PrefIndex_Zone_Cumulative(DREADD_idx,thistime),PrefIndex_Zone_Cumulative(MCHERRY_idx,thistime));
 
 
@@ -537,7 +538,7 @@ title('Small Zone')
 
 %% Split and plot data based on animal cycle
 %We do this only for one time interval
-TimeSlot=300;
+TimeSlot=600;
 TimeInterval_idx=max(find(TimeIntervals<TimeSlot));
 
 All_Animals_Multi_Zone_Dreadd=AllMultimodal_Zone_cumulative(DREADD_idx,TimeInterval_idx);
@@ -600,23 +601,104 @@ boxplot_scatter_2(All_Animals_PrefIdx_Zone_mCherry_cumulative,All_Animals_PrefId
 
 %% 
 
-for thistime=1:length(TimeIntervals)
-    Var=[AllUnimodal_Zone_cumulative_MCHERRY(:,thistime);AllMultimodal_Zone_cumulative_MCHERRY(:,thistime);AllUnimodal_Zone_cumulative_DREADD(:,thistime);AllMultimodal_Zone_cumulative_DREADD(:,thistime)];
-    groups=[ones(length(MCHERRY_idx),1);2*ones(length(MCHERRY_idx),1);3*ones(length(DREADD_idx),1);4*ones(length(DREADD_idx),1) ];
-    [p(thistime),tbl,stats] = kruskalwallis(Var,groups);
-    
-    c{thistime}=multcompare(stats);
+% for thistime=1:length(TimeIntervals)
+%     Var=[AllUnimodal_Zone_cumulative_MCHERRY(:,thistime);AllMultimodal_Zone_cumulative_MCHERRY(:,thistime);AllUnimodal_Zone_cumulative_DREADD(:,thistime);AllMultimodal_Zone_cumulative_DREADD(:,thistime)];
+%     groups=[ones(length(MCHERRY_idx),1);2*ones(length(MCHERRY_idx),1);3*ones(length(DREADD_idx),1);4*ones(length(DREADD_idx),1) ];
+%     [p(thistime),tbl,stats] = kruskalwallis(Var,groups);
+%     
+%     c{thistime}=multcompare(stats);
+% 
+% end
+% 
+% for thistime=1:length(TimeIntervals)
+%     Var=[AllUnimodal_cumulative_MCHERRY(:,thistime);AllMultimodal_cumulative_MCHERRY(:,thistime);AllUnimodal_cumulative_DREADD(:,thistime);AllMultimodal_cumulative_DREADD(:,thistime)];
+%     groups=[ones(length(MCHERRY_idx),1);2*ones(length(MCHERRY_idx),1);3*ones(length(DREADD_idx),1);4*ones(length(DREADD_idx),1) ];
+%     [p(thistime),tbl,stats] = kruskalwallis(Var,groups);
+%     
+%     c{thistime}=multcompare(stats);
+% 
+% end
 
-end
+%% Calculate two way ANOVA on the difference between Control vs DREADD
 
-for thistime=1:length(TimeIntervals)
-    Var=[AllUnimodal_cumulative_MCHERRY(:,thistime);AllMultimodal_cumulative_MCHERRY(:,thistime);AllUnimodal_cumulative_DREADD(:,thistime);AllMultimodal_cumulative_DREADD(:,thistime)];
-    groups=[ones(length(MCHERRY_idx),1);2*ones(length(MCHERRY_idx),1);3*ones(length(DREADD_idx),1);4*ones(length(DREADD_idx),1) ];
-    [p(thistime),tbl,stats] = kruskalwallis(Var,groups);
-    
-    c{thistime}=multcompare(stats);
+%Evaluate the difference in time spent across all groups
+deltaTime_Zone_DREADD=AllMultimodal_Zone_cumulative_DREADD(:,1:end-1)-AllUnimodal_Zone_cumulative_DREADD(:,1:end-1);
 
-end
+deltaTime_Zone_MCHERRY=AllMultimodal_Zone_cumulative_MCHERRY(:,1:end-1)-AllUnimodal_Zone_cumulative_MCHERRY(:,1:end-1);
+
+deltaTime_Zone_All=[deltaTime_Zone_MCHERRY;deltaTime_Zone_DREADD];
+%Evaluate two way anova.
+[p,tbl,stats] = anova2(deltaTime_Zone_All,10,'on');
+c2 = multcompare(stats,'Estimate','row');
+
+%% Test difference at 10 minutes
+% Inputs (each 10x1 column vector for 10-min Test Trial endpoint times):
+% T_uni_mCherry, T_multi_mCherry (10 mCherry mice)
+% T_uni_DREADD,  T_multi_DREADD  (10 DREADD mice)
+T_uni_mCherry=AllUnimodal_Zone_cumulative_MCHERRY(:,TimeInterval_idx);
+T_multi_mCherry=AllMultimodal_Zone_cumulative_MCHERRY(:,TimeInterval_idx);
+
+T_uni_DREADD=AllUnimodal_Zone_cumulative_DREADD(:,TimeInterval_idx);
+T_multi_DREADD=AllMultimodal_Zone_cumulative_DREADD(:,TimeInterval_idx);
+
+Group = categorical([repmat({'mCherry'}, 10, 1); repmat({'DREADD'}, 10, 1)]);
+Unimodal   = [T_uni_mCherry;   T_uni_DREADD];
+Multimodal = [T_multi_mCherry; T_multi_DREADD];
+
+tbl = table(Group, Unimodal, Multimodal);
+Within = table(categorical({'Unimodal'; 'Multimodal'}), 'VariableNames', {'Stimulus'});
+
+% 1. Fit 2x2 Mixed Repeated-Measures Model
+rm = fitrm(tbl, 'Unimodal-Multimodal ~ Group', 'WithinDesign', Within);
+
+disp('=== BETWEEN-SUBJECTS (OVERALL EXPLORATION: GROUP) ===')
+disp(anova(rm))
+
+disp('=== WITHIN-SUBJECTS (STIMULUS & GROUP x STIMULUS INTERACTION) ===')
+disp(ranova(rm, 'WithinModel', 'Stimulus'))
+
+% 2. Within-group paired post-hoc comparisons (Sidak-corrected)
+% Use 'bonferroni' or 'dunn-sidak' (MATLAB's exact keyword for Sidak)
+disp('=== POST-HOC: UNIMODAL VS MULTIMODAL WITHIN EACH GROUP ===')
+disp(multcompare(rm, 'Stimulus', 'By', 'Group', 'ComparisonType', 'bonferroni'))
+
+% 3. Normalized Preference Index comparison
+PI_mCherry = (T_multi_mCherry - T_uni_mCherry) ./ (T_multi_mCherry + T_uni_mCherry);
+PI_DREADD  = (T_multi_DREADD  - T_uni_DREADD)  ./ (T_multi_DREADD  + T_uni_DREADD);
+
+[~, p_pi_t] = ttest2(PI_mCherry, PI_DREADD);
+p_pi_u      = ranksum(PI_mCherry, PI_DREADD);
+fprintf('Preference Index: mCherry = %.3f +/- %.3f | DREADD = %.3f +/- %.3f\n', ...
+    mean(PI_mCherry), std(PI_mCherry)/sqrt(10), mean(PI_DREADD), std(PI_DREADD)/sqrt(10));
+fprintf('PI Between-Group: unpaired t-test p = %.4f | Mann-Whitney U p = %.4f\n', p_pi_t, p_pi_u);
+
+%%
+p_var_PI  = vartestn([PI_mCherry; PI_DREADD], Group, 'TestType', 'BrownForsythe', 'Display', 'off');
+p_var_uni = vartestn([T_uni_mCherry; T_uni_DREADD], Group, 'TestType', 'BrownForsythe', 'Display', 'off');
+fprintf('Brown-Forsythe variance test: PI p = %.4f | Unimodal time p = %.4f\n', p_var_PI, p_var_uni);
+
+p_var_multi = vartestn([T_multi_mCherry; T_multi_DREADD], Group, 'TestType', 'BrownForsythe', 'Display', 'off');
+fprintf('Brown-Forsythe variance test: Multimodal time p = %.4f | Unimodal time p = %.4f | PI p = %.4f\n', ...
+    p_var_multi, p_var_uni,p_var_PI);
+
+
+%%
+% Quick diagnostic check on PI vs 0, Welch's t-test, and Total Exploration
+[~, p_pi_mC_0] = ttest(PI_mCherry, 0);
+[~, p_pi_DR_0] = ttest(PI_DREADD, 0);
+w_pi_mC_0      = signrank(PI_mCherry, 0);
+w_pi_DR_0      = signrank(PI_DREADD, 0);
+[~, p_welch]   = ttest2(PI_mCherry, PI_DREADD, 'Vartype', 'unequal');
+
+tot_mCherry = T_multi_mCherry + T_uni_mCherry;
+tot_DREADD  = T_multi_DREADD  + T_uni_DREADD;
+[~, p_tot]  = ttest2(tot_mCherry, tot_DREADD);
+
+fprintf('PI vs 0: mCherry t-test p=%.4f (signrank p=%.4f) | DREADD t-test p=%.4f (signrank p=%.4f)\n', ...
+    p_pi_mC_0, w_pi_mC_0, p_pi_DR_0, w_pi_DR_0);
+fprintf('PI Between-Group (Welch unequal-var t-test): p = %.4f\n', p_welch);
+fprintf('Total Exploration: mCherry = %.1f +/- %.1f s | DREADD = %.1f +/- %.1f s (p = %.4f)\n', ...
+    mean(tot_mCherry), std(tot_mCherry)/sqrt(10), mean(tot_DREADD), std(tot_DREADD)/sqrt(10), p_tot);
 
 
 
@@ -679,16 +761,16 @@ end
 
 
 %% Store and save analyzed data
+if SaveData==1
+    %Generate a structure where to collect all the data
 
-%Generate a structure where to collect all the data
+    DataOutput.AllMultimodal_cumulative=AllMultimodal_cumulative;
+    DataOutput.AllUnimodal_cumulative=AllUnimodal_cumulative;
+    DataOutput.AllMultimodal_Zone_cumulative=AllMultimodal_Zone_cumulative;
+    DataOutput.AllMultimodal_cumulative=AllUnimodal_Zone_cumulative;
 
-DataOutput.AllMultimodal_cumulative=AllMultimodal_cumulative;
-DataOutput.AllUnimodal_cumulative=AllUnimodal_cumulative;
-DataOutput.AllMultimodal_Zone_cumulative=AllMultimodal_Zone_cumulative;
-DataOutput.AllMultimodal_cumulative=AllUnimodal_Zone_cumulative;
-
-save(fullfile(SavePath,SaveFileName),'DataOutput');
-
+    save(fullfile(SavePath,SaveFileName),'DataOutput');
+end
 
 
 
